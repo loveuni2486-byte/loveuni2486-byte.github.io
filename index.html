@@ -31,6 +31,8 @@
     font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR",system-ui,"Segoe UI",Roboto,sans-serif;
     -webkit-font-smoothing:antialiased;
     line-height:1.5;
+    word-break:keep-all;
+    overflow-wrap:break-word;
     min-height:100vh;
   }
   body::before{
@@ -72,7 +74,10 @@
   .tagline b{color:var(--accent); font-weight:700;}
 
   /* search */
-  .search-wrap{margin:24px 0 12px; position:sticky; top:0; z-index:5; padding:6px 0;}
+  .search-wrap{margin:24px 0 12px; position:sticky; top:0; z-index:5; padding:6px 0;
+    background:rgba(253,246,236,.93);
+    -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+    margin-left:-6px; margin-right:-6px; padding-left:6px; padding-right:6px;}
   .search{
     display:flex; align-items:center; gap:9px;
     background:var(--card); border:1px solid var(--line);
