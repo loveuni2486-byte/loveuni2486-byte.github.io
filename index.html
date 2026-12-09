@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#FDF6EC" />
+<title>유댕씨 링크 모음 | 유진 (@nuyaa0213 · @mojjimumu_2727)</title>
+<meta name="description" content="인스타그램 릴스에 나온 상품 링크를 번호로 찾아보세요. 유댕씨의블로그·스레드·협업 문의 링크 모음." />
+<meta property="og:title" content="유댕씨 링크 모음" />
+<meta property="og:description" content="릴스에 적힌 번호로 상품을 찾아보세요. 협찬·협업 문의도 여기서!" />
+<meta property="og:type" content="website" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧸</text></svg>" />
+<style>
+  :root{
+    --cream:#FDF6EC;
+    --cream-deep:#F7EAD8;
+    --ink:#2F2A24;
+    --ink-soft:#6B6257;
+    --muted:#9C9287;
+    --line:#EFE3D2;
+    --card:#FFFFFF;
+    --accent:#B4794A;
+    --accent-soft:#F6E7D5;
+    --radius:22px;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0; padding:0;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR",system-ui,"Segoe UI",Roboto,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.5;
+    min-height:100vh;
+  }
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background:
+      radial-gradient(60% 40% at 12% 0%, #FFF3DF 0%, rgba(255,243,223,0) 70%),
+      radial-gradient(55% 35% at 92% 8%, #FBEADB 0%, rgba(251,234,219,0) 70%),
+      radial-gradient(70% 45% at 50% 105%, #F8EEDF 0%, rgba(248,238,223,0) 70%);
+    pointer-events:none; z-index:0;
+  }
+  .wrap{
+    position:relative; z-index:1;
+    max-width:480px; margin:0 auto;
+    padding:34px 20px calc(40px + env(safe-area-inset-bottom));
+  }
+
+  /* header */
+  header{text-align:center; padding-top:6px;}
+  .avatar{
+    width:92px; height:92px; margin:0 auto 14px;
+    border-radius:50%;
+    background:linear-gradient(160deg,#FFF6E7,#F6DFC6);
+    box-shadow:0 8px 22px rgba(180,121,74,.18), inset 0 0 0 1px rgba(255,255,255,.9);
+    display:flex; align-items:center; justify-content:center;
+    font-size:44px; line-height:1;
+  }
+  h1{
+    font-size:23px; line-height:1.35; letter-spacing:-.4px;
+    margin:0 0 6px; font-weight:800;
+  }
+  .handles{
+    margin:0; font-size:13px; color:var(--muted); letter-spacing:-.1px;
+  }
+  .tagline{
+    margin:14px auto 0; max-width:330px;
+    font-size:13.5px; color:var(--ink-soft); line-height:1.65;
+  }
+  .tagline b{color:var(--accent); font-weight:700;}
+
+  /* search */
+  .search-wrap{margin:24px 0 12px; position:sticky; top:0; z-index:5; padding:6px 0;}
+  .search{
+    display:flex; align-items:center; gap:9px;
+    background:var(--card); border:1px solid var(--line);
+    border-radius:16px; padding:0 14px; height:54px;
+    box-shadow:0 4px 14px rgba(120,90,60,.06);
+  }
+  .search svg{flex:0 0 auto; opacity:.45;}
+  .search input{
+    flex:1; min-width:0; border:0; outline:0; background:transparent;
+    font:inherit; font-size:15px; color:var(--ink); height:100%;
+  }
+  .search input::placeholder{color:#B6ABA0; font-size:14px;}
+  .clear{
+    border:0; background:var(--cream-deep); color:var(--ink-soft);
+    width:26px; height:26px; border-radius:50%; font-size:14px;
+    display:none; align-items:center; justify-content:center; cursor:pointer; padding:0;
+  }
+  .clear.show{display:flex;}
+
+  /* chips */
+  .chips{display:flex; gap:8px; overflow-x:auto; padding:4px 2px 10px; scrollbar-width:none;}
+  .chips::-webkit-scrollbar{display:none;}
+  .chip{
+    flex:0 0 auto; border:1px solid var(--line); background:#fff;
+    color:var(--ink-soft); font:inherit; font-size:13px; font-weight:600;
+    padding:9px 15px; border-radius:999px; cursor:pointer;
+    transition:background .15s, color .15s, border-color .15s;
+  }
+  .chip[aria-pressed="true"]{
+    background:var(--accent); border-color:var(--accent); color:#fff;
+  }
+
+  /* section label */
+  .label{
+    display:flex; align-items:center; gap:8px;
+    font-size:12px; font-weight:700; letter-spacing:.4px;
+    color:var(--muted); text-transform:uppercase;
+    margin:22px 4px 10px;
+  }
+  .label::after{content:""; flex:1; height:1px; background:var(--line);}
+
+  /* product card */
+  .card{
+    display:block; background:var(--card);
+    border-radius:var(--radius); border:1px solid rgba(239,227,210,.9);
+    padding:16px; margin-bottom:12px;
+    box-shadow:0 6px 18px rgba(120,90,60,.06);
+    animation:rise .45s ease both;
+  }
+  .card[hidden]{display:none;}
+  .card-top{display:flex; gap:13px; align-items:flex-start;}
+  .num{
+    flex:0 0 auto; width:52px; height:52px; border-radius:16px;
+    background:var(--accent-soft); color:var(--accent);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    line-height:1;
+  }
+  .num .n{font-size:20px; font-weight:800; letter-spacing:-.5px;}
+  .num .b{font-size:10px; font-weight:700; margin-top:3px; opacity:.8;}
+  .pinfo{flex:1; min-width:0;}
+  .pinfo h2{
+    margin:2px 0 5px; font-size:16px; line-height:1.4; font-weight:750; letter-spacing:-.3px;
+  }
+  .pinfo p{margin:0; font-size:13px; color:var(--ink-soft); line-height:1.55;}
+  .cta{
+    display:flex; align-items:center; justify-content:center; gap:6px;
+    margin-top:14px; height:50px; border-radius:14px;
+    background:var(--accent); color:#fff; text-decoration:none;
+    font-size:15px; font-weight:700; letter-spacing:-.2px;
+    transition:transform .12s ease, opacity .15s;
+  }
+  .cta:active{transform:scale(.985); opacity:.92;}
+
+  /* channel rows */
+  .rows{background:var(--card); border:1px solid rgba(239,227,210,.9);
+    border-radius:var(--radius); overflow:hidden;
+    box-shadow:0 6px 18px rgba(120,90,60,.06);}
+  .row{
+    display:flex; align-items:center; gap:13px;
+    padding:14px 15px; text-decoration:none; color:inherit;
+    border-bottom:1px solid var(--line); min-height:64px;
+  }
+  .row:last-child{border-bottom:0;}
+  .row:active{background:#FCF7F0;}
+  .ico{
+    flex:0 0 auto; width:40px; height:40px; border-radius:13px;
+    display:flex; align-items:center; justify-content:center; font-size:19px;
+    background:var(--cream);
+  }
+  .row .txt{flex:1; min-width:0;}
+  .row .t{font-size:14.5px; font-weight:700; letter-spacing:-.2px;}
+  .row .s{font-size:12.5px; color:var(--muted); margin-top:2px;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .chev{flex:0 0 auto; color:#CFC3B4; font-size:17px;}
+
+  /* empty */
+  .empty{
+    display:none; text-align:center; padding:34px 16px 30px;
+    background:#fff; border:1px dashed var(--line); border-radius:var(--radius);
+    color:var(--ink-soft); font-size:14px;
+  }
+  .empty.show{display:block;}
+  .empty .big{font-size:28px; display:block; margin-bottom:8px;}
+
+  footer{
+    margin-top:26px; text-align:center;
+    font-size:11px; line-height:1.7; color:#A69C90;
+  }
+  footer .disc{
+    background:rgba(255,255,255,.6); border:1px solid var(--line);
+    border-radius:14px; padding:12px 14px; margin-bottom:16px;
+    color:#8C8277; font-size:11.5px; line-height:1.65; letter-spacing:-.1px;
+  }
+  footer .copy{margin:0;}
+
+  @keyframes rise{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:none;}}
+  @media (prefers-reduced-motion:reduce){
+    .card{animation:none;} .cta{transition:none;}
+  }
+  @media (min-width:520px){
+    .wrap{padding-top:52px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="avatar" aria-hidden="true">🧸</div>
+    <h1>유댕씨 링크 모음</h1>
+    <p class="handles">@nuyaa0213 · @mojjimumu_2727</p>
+    <p class="tagline">릴스에 적힌 <b>번호</b>를 검색하면 상품 링크로 바로 이동해요.<br />협찬·협업 문의도 아래에서 환영합니다 🤍</p>
+  </header>
+
+  <div class="search-wrap">
+    <div class="search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2F2A24" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.4-3.4"></path>
+      </svg>
+      <input id="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off"
+             placeholder="번호나 상품 이름 검색 (예: 3번, 무스탕)" aria-label="상품 번호나 이름으로 검색" />
+      <button class="clear" id="clear" type="button" aria-label="검색어 지우기">✕</button>
+    </div>
+  </div>
+
+  <div class="chips" role="group" aria-label="번호 빠른 선택">
+    <button class="chip" type="button" data-chip="all" aria-pressed="true">전체</button>
+    <button class="chip" type="button" data-chip="3" aria-pressed="false">3번 🧥</button>
+    <button class="chip" type="button" data-chip="5" aria-pressed="false">5번 🐟</button>
+  </div>
+
+  <div class="label">릴스 속 상품</div>
+
+  <div id="list">
+    <article class="card" data-num="3" data-key="3 삼번 무스탕 리버시블 양모 양털 겨울 아우터 외투 코트 패딩 출근룩 데일리룩 스페인" style="animation-delay:0s">
+      <div class="card-top">
+        <div class="num" aria-hidden="true"><span class="n">3</span><span class="b">번</span></div>
+        <div class="pinfo">
+          <h2>스페인산 천연 양모 리버시블 무스탕</h2>
+          <p>코트처럼 단정하고 패딩처럼 따뜻한 양면 무스탕 · 출근룩부터 주말 외출까지</p>
+        </div>
+      </div>
+      <a class="cta" href="https://naver.me/GrgKkPnY" target="_blank" rel="noopener sponsored">네이버에서 보기 →</a>
+    </article>
+
+    <article class="card" data-num="5" data-key="5 오번 과메기 야채 세트 채소 별미 겨울 제철 수산물 간편식 홈파티 알배추 쌈채소 해초 초장" style="animation-delay:.06s">
+      <div class="card-top">
+        <div class="num" aria-hidden="true"><span class="n">5</span><span class="b">번</span></div>
+        <div class="pinfo">
+          <h2>겨울철 별미 과메기 야채세트</h2>
+          <p>알배추·쌈채소·해초 6종에 살구초장까지 한 번에 · 손질 없이 바로 한 쌈</p>
+        </div>
+      </div>
+      <a class="cta" href="https://naver.me/FFq5Ltbs" target="_blank" rel="noopener sponsored">네이버에서 보기 →</a>
+    </article>
+
+    <div class="empty" id="empty">
+      <span class="big">🔍</span>
+      해당 번호의 상품이 아직 없어요.<br />다른 번호나 상품 이름으로 검색해 보세요.
+    </div>
+  </div>
+
+  <div class="label">채널 &amp; 문의</div>
+
+  <nav class="rows" aria-label="채널 및 문의 링크">
+    <a class="row" href="https://open.kakao.com/o/sx3NcE0i" target="_blank" rel="noopener">
+      <span class="ico" aria-hidden="true">💬</span>
+      <span class="txt">
+        <span class="t">협찬·협업 문의</span>
+        <span class="s">카카오톡 오픈채팅으로 편하게 말 걸어 주세요</span>
+      </span>
+      <span class="chev" aria-hidden="true">›</span>
+    </a>
+    <a class="row" href="https://blog.naver.com/nuyaa2727" target="_blank" rel="noopener">
+      <span class="ico" aria-hidden="true">📝</span>
+      <span class="txt">
+        <span class="t">네이버 블로그 · 유댕씨의블로그</span>
+        <span class="s">살림·육아·쇼핑 후기 자세히 보기</span>
+      </span>
+      <span class="chev" aria-hidden="true">›</span>
+    </a>
+    <a class="row" href="https://www.threads.com/@mojjimumu_2727" target="_blank" rel="noopener">
+      <span class="ico" aria-hidden="true">🧵</span>
+      <span class="txt">
+        <span class="t">스레드 · @mojjimumu_2727</span>
+        <span class="s">매일 올라오는 생활 정보와 꿀팁</span>
+      </span>
+      <span class="chev" aria-hidden="true">›</span>
+    </a>
+    <a class="row" href="https://www.instagram.com/mojjimumu_2727/" target="_blank" rel="noopener">
+      <span class="ico" aria-hidden="true">🧸</span>
+      <span class="txt">
+        <span class="t">인스타그램 · @mojjimumu_2727</span>
+        <span class="s">모찌무무의 일상 &amp; 카드뉴스</span>
+      </span>
+      <span class="chev" aria-hidden="true">›</span>
+    </a>
+    <a class="row" href="https://www.instagram.com/nuyaa0213/" target="_blank" rel="noopener">
+      <span class="ico" aria-hidden="true">📸</span>
+      <span class="txt">
+        <span class="t">인스타그램 · @nuyaa0213</span>
+        <span class="s">서준맘 유댕씨의 육아·리뷰 기록</span>
+      </span>
+      <span class="chev" aria-hidden="true">›</span>
+    </a>
+  </nav>
+
+  <footer>
+    <p class="disc">이 페이지의 일부 링크는 네이버 쇼핑 커넥트·쿠팡 파트너스 활동의 일환으로,<br />이를 통해 구매하실 경우 수수료를 제공받을 수 있습니다.</p>
+    <p class="copy">© 2026 유댕씨 · thanks for visiting 🤍</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var q = document.getElementById('q');
+  var clearBtn = document.getElementById('clear');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var empty = document.getElementById('empty');
+
+  function norm(s){
+    return (s || '').toLowerCase().replace(/[\s\u00a0]/g, '');
+  }
+
+  function apply(){
+    var raw = norm(q.value);
+    var term = raw.replace(/번$/, '').replace(/^0+/, '');
+    var shown = 0;
+
+    cards.forEach(function(card){
+      var num = card.getAttribute('data-num');
+      var key = norm(card.getAttribute('data-key'));
+      var hit = true;
+      if (term.length > 0) {
+        hit = (num === term) || (num.indexOf(term) === 0) || key.indexOf(term) !== -1;
+      }
+      card.hidden = !hit;
+      if (hit) shown++;
+    });
+
+    empty.classList.toggle('show', shown === 0);
+    clearBtn.classList.toggle('show', q.value.length > 0);
+
+    chips.forEach(function(ch){
+      var v = ch.getAttribute('data-chip');
+      var active = (v === 'all' && term === '') || (v !== 'all' && v === term);
+      ch.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+  }
+
+  q.addEventListener('input', apply);
+  q.addEventListener('search', apply);
+  clearBtn.addEventListener('click', function(){ q.value = ''; apply(); q.focus(); });
+
+  chips.forEach(function(ch){
+    ch.addEventListener('click', function(){
+      var v = ch.getAttribute('data-chip');
+      q.value = (v === 'all') ? '' : v + '번';
+      apply();
+    });
+  });
+
+  apply();
+})();
+</script>
+</body>
+</html>
