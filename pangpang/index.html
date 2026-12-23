@@ -8,7 +8,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>PangPang by MoaMeet</title>
   <link rel="manifest" href="./manifest.json" />
-  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="icon" type="image/png" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
   <style>
     :root {
       --bg: #0b0d17;
@@ -427,6 +428,81 @@
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
+
+    /* Live Caption Bar */
+    .live-caption {
+      position: fixed;
+      left: 50%;
+      bottom: calc(84px + var(--safe-bottom));
+      transform: translateX(-50%);
+      width: calc(100% - 28px);
+      max-width: 512px;
+      padding: 8px 14px;
+      border-radius: 14px;
+      background: rgba(15, 18, 34, 0.92);
+      border: 1px solid rgba(249, 115, 22, 0.55);
+      color: var(--text);
+      font-size: 13px;
+      line-height: 1.4;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      z-index: 25;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .live-caption.show {
+      display: flex;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+      animation: pulseDot 0.9s infinite ease-in-out;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.8); }
+    }
+
+    .mic-level {
+      font-size: 10px;
+      color: #fdba74;
+      margin-left: 6px;
+      font-weight: 600;
+    }
+
+    .invite-note {
+      font-size: 11px;
+      color: var(--muted);
+      background: var(--bg);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 9px 11px;
+      line-height: 1.45;
+      margin-top: 10px;
+    }
+
+    .add-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .add-row input {
+      flex: 1;
+      min-width: 0;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12px;
+    }
   </style>
 </head>
 <body>
@@ -468,6 +544,11 @@
     </nav>
   </div>
 
+  <div class="live-caption" id="liveCaption">
+    <span class="live-dot"></span>
+    <span id="liveCaptionText">듣고 있어요... 말씀해 주세요</span>
+  </div>
+
   <div class="toast" id="toast"></div>
 
   <!-- Sheet Modal -->
@@ -478,21 +559,27 @@
   <script>
     const STORAGE_KEY = 'pangpang_gemini_api_key';
     const ALL_PERSONAS = [
-      { id: 'pm', name: '민지 (PM)', role: '아이디어 정리', emoji: '🧭', pitch: 1.05 },
-      { id: 'dev', name: '준호 (개발)', role: '구현 현실성', emoji: '🛠️', pitch: 0.92 },
-      { id: 'mkt', name: '서연 (마케팅)', role: '후킹·카피', emoji: '📣', pitch: 1.15 },
-      { id: 'tutor', name: 'Alex (튜터)', role: '영어 피드백', emoji: '🌍', pitch: 1.0 },
-      { id: 'design', name: '하린 (디자인)', role: 'UX·비주얼', emoji: '🎨', pitch: 1.1 },
-      { id: 'data', name: '도윤 (분석)', role: '지표·검증', emoji: '📊', pitch: 0.95 }
+      { id: 'bori', name: '보리 (총괄)', role: '팀장 · 일정/배포', emoji: '🔵', pitch: 1.04 },
+      { id: 'chaltteok', name: '찰떡 (과장)', role: '기획 · 카피', emoji: '🟡', pitch: 1.12 },
+      { id: 'cue', name: 'Cue (대리)', role: '조사 · 실행', emoji: '🟢', pitch: 0.96 },
+      { id: 'manus', name: 'Manus (사원)', role: '제작 · 정리', emoji: '🟣', pitch: 0.93 },
+      { id: 'wen', name: '웬 주임', role: '해외 · 리서치', emoji: '🌏', pitch: 1.0 },
+      { id: 'claude', name: '클실장', role: '디자인 · 영상', emoji: '🎬', pitch: 0.9 },
+      { id: 'dola', name: 'Dola (경리)', role: '정산 · 가계', emoji: '💰', pitch: 1.08 }
     ];
 
     const state = {
-      activeIds: ['pm', 'dev', 'mkt', 'tutor'],
+      activeIds: ['bori', 'chaltteok', 'cue', 'manus'],
       messages: [
-        { sender: '민지 (PM)', text: '팡팡 회의실에 오신 걸 환영해요! 오늘 어떤 주제를 이야기해 볼까요?', isMe: false }
+        { sender: '보리 (총괄)', text: '대표님, 팡팡 회의실 v2 열렸어요! 아래 음성입력 누르시면 실시간 파형이랑 자막이 바로 떠요.', isMe: false }
       ],
       camOn: false,
       stream: null,
+      micStream: null,
+      audioCtx: null,
+      analyser: null,
+      levelRaf: null,
+      micLevel: 0,
       ttsEnabled: true,
       listening: false,
       recognition: null,
@@ -525,7 +612,7 @@
     function renderGrid() {
       const grid = document.getElementById('grid');
       const participants = [
-        { id: 'me', name: '나 (호스트)', role: state.camOn ? '카메라 켜짐' : '카메라 꺼짐', emoji: '🙂', isMe: true },
+        { id: 'me', name: '나 (대표님)', role: state.listening ? '🎙️ 마이크 ON' : (state.camOn ? '카메라 켜짐' : '카메라 꺼짐'), emoji: '🙂', isMe: true },
         ...state.activeIds.map(id => ALL_PERSONAS.find(p => p.id === id)).filter(Boolean)
       ];
 
@@ -541,8 +628,8 @@
               <div class="role-tag">${p.role}</div>
             </div>
             <div class="tile-footer">
-              <span>${p.name}</span>
-              <span class="wave"><i></i><i></i><i></i></span>
+              <span>${p.name}${p.isMe ? '<span class="mic-level" id="micLevelBadge"></span>' : ''}</span>
+              <span class="wave" ${p.isMe ? 'id="meWave"' : ''}><i></i><i></i><i></i></span>
             </div>
           </div>
         `;
@@ -626,46 +713,160 @@
       }
     }
 
+    function showLiveCaption(text) {
+      const box = document.getElementById('liveCaption');
+      const txt = document.getElementById('liveCaptionText');
+      if (!box || !txt) return;
+      if (!text) {
+        box.classList.remove('show');
+        return;
+      }
+      txt.textContent = text;
+      box.classList.add('show');
+    }
+
+    async function startMicMeter() {
+      if (!navigator.mediaDevices?.getUserMedia) return;
+      try {
+        const ms = await navigator.mediaDevices.getUserMedia({
+          audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+          video: false
+        });
+        state.micStream = ms;
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        if (ctx.state === 'suspended') await ctx.resume();
+        const src = ctx.createMediaStreamSource(ms);
+        const analyser = ctx.createAnalyser();
+        analyser.fftSize = 256;
+        src.connect(analyser);
+        state.audioCtx = ctx;
+        state.analyser = analyser;
+
+        const data = new Uint8Array(analyser.frequencyBinCount);
+        const tick = () => {
+          if (!state.analyser) return;
+          state.analyser.getByteTimeDomainData(data);
+          let sum = 0;
+          for (let i = 0; i < data.length; i++) {
+            const v = (data[i] - 128) / 128;
+            sum += v * v;
+          }
+          const rms = Math.sqrt(sum / data.length);
+          const pct = Math.min(100, Math.round(rms * 420));
+          state.micLevel = pct;
+          const tile = document.getElementById('tile-me');
+          const badge = document.getElementById('micLevelBadge');
+          const wave = document.getElementById('meWave');
+          if (tile) tile.classList.toggle('speaking', pct > 8);
+          if (badge) badge.textContent = pct > 8 ? `말하는 중` : `대기`;
+          if (wave) {
+            const bars = wave.querySelectorAll('i');
+            if (bars.length === 3) {
+              const h1 = 4 + Math.round((pct / 100) * 10);
+              const h2 = 4 + Math.round((pct / 100) * 14);
+              const h3 = 4 + Math.round((pct / 100) * 8);
+              bars[0].style.height = `${h1}px`;
+              bars[1].style.height = `${h2}px`;
+              bars[2].style.height = `${h3}px`;
+            }
+          }
+          state.levelRaf = requestAnimationFrame(tick);
+        };
+        tick();
+      } catch {
+        showToast('마이크 권한을 허용해 주세요!');
+      }
+    }
+
+    function stopMicMeter() {
+      if (state.levelRaf) cancelAnimationFrame(state.levelRaf);
+      state.levelRaf = null;
+      state.analyser = null;
+      if (state.audioCtx) {
+        state.audioCtx.close().catch(() => {});
+        state.audioCtx = null;
+      }
+      if (state.micStream) {
+        state.micStream.getTracks().forEach(t => t.stop());
+        state.micStream = null;
+      }
+      const tile = document.getElementById('tile-me');
+      const badge = document.getElementById('micLevelBadge');
+      const wave = document.getElementById('meWave');
+      if (tile && state.speakingId !== 'me') tile.classList.remove('speaking');
+      if (badge) badge.textContent = '';
+      if (wave) wave.querySelectorAll('i').forEach(b => { b.style.height = '4px'; });
+    }
+
     function toggleStt() {
       const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
       const btn = document.getElementById('micBtn');
 
-      if (!SpeechRec) {
-        openSheet('chat');
-        showToast('이 환경은 음성인식을 지원하지 않아 채팅으로 전환했어요.');
+      if (state.listening) {
+        state.recognition?.stop();
+        stopMicMeter();
+        state.listening = false;
+        btn.classList.remove('listening');
+        showLiveCaption('');
+        renderGrid();
+        showToast('음성 입력을 멈췄어요.');
         return;
       }
 
-      if (state.listening) {
-        state.recognition?.stop();
-        state.listening = false;
-        btn.classList.remove('listening');
+      if (!SpeechRec) {
+        startMicMeter();
+        state.listening = true;
+        btn.classList.add('listening');
+        renderGrid();
+        showLiveCaption('🎙️ 마이크 소리 감지 중 (이 브라우저는 자동 자막 미지원 — 채팅으로 입력해 주세요)');
+        showToast('마이크 파형은 켜졌어요. 자동 자막은 크롬에서 작동해요!');
         return;
       }
 
       const rec = new SpeechRec();
       rec.lang = 'ko-KR';
-      rec.interimResults = false;
+      rec.interimResults = true;
       rec.maxAlternatives = 1;
 
       rec.onstart = () => {
         state.listening = true;
         btn.classList.add('listening');
-        showToast('말씀해 주세요...');
+        renderGrid();
+        startMicMeter();
+        showLiveCaption('듣고 있어요... 말씀해 주세요');
       };
 
       rec.onresult = (e) => {
-        const transcript = e.results[0][0].transcript;
-        sendMessage(transcript);
+        let interim = '';
+        let finalStr = '';
+        for (let i = e.resultIndex; i < e.results.length; i++) {
+          const piece = e.results[i][0].transcript;
+          if (e.results[i].isFinal) finalStr += piece;
+          else interim += piece;
+        }
+        if (interim) showLiveCaption(`"${interim}"`);
+        if (finalStr.trim()) {
+          showLiveCaption(`✅ "${finalStr.trim()}"`);
+          sendMessage(finalStr.trim());
+        }
       };
 
-      rec.onerror = () => {
-        showToast('음성 인식에 실패했어요. 채팅으로 입력해 보세요.');
+      rec.onerror = (ev) => {
+        if (ev.error === 'not-allowed') {
+          showToast('마이크 권한이 거부되었어요. 브라우저 설정에서 허용해 주세요.');
+        } else {
+          showToast('음성 인식에 실패했어요. 다시 눌러 말씀해 주세요.');
+        }
       };
 
       rec.onend = () => {
+        stopMicMeter();
         state.listening = false;
         btn.classList.remove('listening');
+        setTimeout(() => { if (!state.listening) showLiveCaption(''); }, 1800);
+        renderGrid();
       };
 
       state.recognition = rec;
@@ -802,8 +1003,11 @@
       } else if (currentSheet === 'invite') {
         box.innerHTML = `
           <div class="sheet-head">
-            <span>AI 참여자 초대 / 관리</span>
+            <span>팀원 초대 / 관리</span>
             <button class="icon-btn" onclick="closeSheet()">닫기</button>
+          </div>
+          <div style="display:flex;gap:8px;margin-bottom:8px;">
+            <button class="btn-primary" style="flex:1;" onclick="copyRoomLink()">🔗 회의실 링크 복사</button>
           </div>
           ${ALL_PERSONAS.map(p => {
             const joined = state.activeIds.includes(p.id);
@@ -819,6 +1023,14 @@
               </div>
             `;
           }).join('')}
+          <div class="add-row">
+            <input type="text" id="customName" placeholder="새 멤버 이름" />
+            <input type="text" id="customRole" placeholder="역할 (예: 영상)" />
+            <button class="btn-primary" onclick="addCustomPersona()">추가</button>
+          </div>
+          <div class="invite-note">
+            ※ 현재는 로컬 / Gemini 대화 모드예요. 실제 <b>Pachat 팀원 실시간 연결</b>은 별도 서버 연동 후 열립니다.
+          </div>
         `;
       } else if (currentSheet === 'summary') {
         box.innerHTML = `
@@ -845,6 +1057,32 @@
           </div>
         `;
       }
+    }
+
+    function copyRoomLink() {
+      const url = window.location.href.split('#')[0];
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(url).then(() => showToast('회의실 링크를 복사했어요!')).catch(() => showToast(url));
+      } else {
+        showToast(url);
+      }
+    }
+
+    function addCustomPersona() {
+      const nameEl = document.getElementById('customName');
+      const roleEl = document.getElementById('customRole');
+      const name = nameEl?.value.trim() || '';
+      const role = roleEl?.value.trim() || '팀원';
+      if (!name) {
+        showToast('추가할 멤버 이름을 입력해 주세요.');
+        return;
+      }
+      const id = 'custom_' + Date.now();
+      ALL_PERSONAS.push({ id, name, role, emoji: '✨', pitch: 1.0 });
+      state.activeIds.push(id);
+      renderGrid();
+      renderSheet();
+      showToast(`${name} 님을 회의실에 초대했어요!`);
     }
 
     function saveApiKey() {

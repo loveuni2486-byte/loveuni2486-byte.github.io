@@ -1,4 +1,4 @@
-const CACHE_NAME = "pangpang-v1";
+const CACHE_NAME = "pangpang-v2";
 const CORE_ASSETS = [
   "./",
   "./index.html",
