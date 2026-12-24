@@ -169,6 +169,7 @@
     margin:0;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);
   }
   .track-meta i{font-style:normal;color:rgba(201,169,110,.5);}
+  .track-meta .eq span{flex:none;}
   .track-title{
     margin:4px 0 0;font-family:var(--serif);font-weight:700;
     font-size:19px;line-height:1.4;letter-spacing:-.005em;color:var(--ivory);
@@ -181,12 +182,13 @@
   }
   .badge-line{background:transparent;color:var(--gold-lt);border:1px solid rgba(201,169,110,.55);}
 
-  .eq{display:none;align-items:flex-end;gap:2.5px;height:14px;flex:none;margin-left:2px;}
+  .eq{display:none;align-items:flex-end;gap:2.5px;height:12px;margin-right:7px;vertical-align:middle;}
   .eq span{width:3px;border-radius:2px;background:var(--gold-lt);animation:eq 1s ease-in-out infinite;}
   .eq span:nth-child(1){height:5px;animation-delay:-.2s;}
   .eq span:nth-child(2){height:12px;animation-delay:-.55s;}
   .eq span:nth-child(3){height:8px;animation-delay:-.35s;}
-  .track.playing:not(.paused) .eq{display:flex;}
+  .track.playing:not(.paused) .eq{display:inline-flex;}
+  .track.playing:not(.paused) .tno{display:none;}
   @keyframes eq{0%,100%{transform:scaleY(.4);}50%{transform:scaleY(1);}}
   .track.playing:not(.paused) .eq span{transform-origin:bottom;}
 
@@ -314,10 +316,9 @@
             <svg class="ico-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
           </button>
           <div class="track-info">
-            <p class="track-meta"><span>Track 01</span><i>·</i><span>인디 록 발라드</span><i>·</i><span>2분 30초</span></p>
+            <p class="track-meta"><span class="eq" aria-hidden="true"><span></span><span></span><span></span></span><span class="tno">Track 01</span><i>·</i><span>인디 록 발라드</span><i>·</i><span>2분 30초</span></p>
             <h2 class="track-title">잘 하고 있는 걸까요 <span class="badge">대표 트랙</span></h2>
           </div>
-          <div class="eq" aria-hidden="true"><span></span><span></span><span></span></div>
         </div>
         <div class="track-bottom">
           <input class="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="잘 하고 있는 걸까요 재생 위치" />
@@ -344,10 +345,9 @@
             <svg class="ico-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
           </button>
           <div class="track-info">
-            <p class="track-meta"><span>Track 02</span><i>·</i><span>팝 발라드 · 응원가</span><i>·</i><span>2분 30초</span></p>
+            <p class="track-meta"><span class="eq" aria-hidden="true"><span></span><span></span><span></span></span><span class="tno">Track 02</span><i>·</i><span>팝 발라드 · 응원가</span><i>·</i><span>2분 30초</span></p>
             <h2 class="track-title">불 꺼진 밤, 내 이름 <span class="badge badge-line">공식 시그니처</span></h2>
           </div>
-          <div class="eq" aria-hidden="true"><span></span><span></span><span></span></div>
         </div>
         <div class="track-bottom">
           <input class="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="불 꺼진 밤, 내 이름 재생 위치" />
@@ -374,10 +374,9 @@
             <svg class="ico-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
           </button>
           <div class="track-info">
-            <p class="track-meta"><span>Track 03</span><i>·</i><span>힙합 · 팝</span><i>·</i><span>1분 15초</span></p>
+            <p class="track-meta"><span class="eq" aria-hidden="true"><span></span><span></span><span></span></span><span class="tno">Track 03</span><i>·</i><span>힙합 · 팝</span><i>·</i><span>1분 15초</span></p>
             <h2 class="track-title">0원? 그게 뭐 어때서!</h2>
           </div>
-          <div class="eq" aria-hidden="true"><span></span><span></span><span></span></div>
         </div>
         <div class="track-bottom">
           <input class="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="0원? 그게 뭐 어때서! 재생 위치" />
@@ -402,11 +401,10 @@
             <svg class="ico-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
           </button>
           <div class="track-info">
-            <p class="track-meta"><span>Track 04</span><i>·</i><span>신스팝 · EDM</span><i>·</i><span>1분 13초</span></p>
+            <p class="track-meta"><span class="eq" aria-hidden="true"><span></span><span></span><span></span></span><span class="tno">Track 04</span><i>·</i><span>신스팝 · EDM</span><i>·</i><span>1분 13초</span></p>
             <h2 class="track-title">다음 무대는 내 차례</h2>
             <p class="track-quote">“불 꺼진 밤? 이제 내 무대야!”</p>
           </div>
-          <div class="eq" aria-hidden="true"><span></span><span></span><span></span></div>
         </div>
         <div class="track-bottom">
           <input class="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="다음 무대는 내 차례 재생 위치" />
@@ -431,10 +429,9 @@
             <svg class="ico-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
           </button>
           <div class="track-info">
-            <p class="track-meta"><span>Track 05</span><i>·</i><span>시티팝 · 누디스코</span><i>·</i><span>v2</span><i>·</i><span>1분 15초</span></p>
+            <p class="track-meta"><span class="eq" aria-hidden="true"><span></span><span></span><span></span></span><span class="tno">Track 05</span><i>·</i><span>시티팝 · v2</span><i>·</i><span>1분 15초</span></p>
             <h2 class="track-title">갓생 육아맘의 미드나잇 그루브</h2>
           </div>
-          <div class="eq" aria-hidden="true"><span></span><span></span><span></span></div>
         </div>
         <div class="track-bottom">
           <input class="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="갓생 육아맘의 미드나잇 그루브 재생 위치" />
