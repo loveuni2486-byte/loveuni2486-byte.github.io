@@ -1,1 +1,627 @@
-placeholder
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#1B1714" />
+<title>마크루미 스튜디오 노래 모음 | 잘 하고 있는 걸까요 · 불 꺼진 밤, 내 이름</title>
+<meta name="description" content="아기 재우고 불 꺼진 밤마다 쓴 가사에 노래를 입혔어요. 마크루미 스튜디오의 노래 다섯 곡을 가사와 함께 무료로 들어보세요." />
+<meta name="author" content="마크루미 스튜디오" />
+<link rel="canonical" href="https://loveuni2486-byte.github.io/music/" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="마크루미 스튜디오" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:title" content="마크루미 스튜디오 노래 모음" />
+<meta property="og:description" content="잘 하고 있는 걸까요 · 불 꺼진 밤, 내 이름 · 0원? 그게 뭐 어때서! — 다섯 곡을 가사와 함께 무료로 들어보세요." />
+<meta property="og:url" content="https://loveuni2486-byte.github.io/music/" />
+<meta property="og:image" content="https://loveuni2486-byte.github.io/assets/markrumi-og-1200x630.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="마크루미 스튜디오 노래 모음" />
+<meta name="twitter:description" content="잘 하고 있는 걸까요 · 불 꺼진 밤, 내 이름 — 다섯 곡을 가사와 함께 무료로 들어보세요." />
+<meta name="twitter:image" content="https://loveuni2486-byte.github.io/assets/markrumi-og-1200x630.jpg" />
+
+<link rel="icon" type="image/png" href="../assets/markrumi-icon-256.png" />
+<link rel="apple-touch-icon" href="../assets/markrumi-apple-touch.png" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet" />
+
+<style>
+  :root{
+    --esp:#1B1714;
+    --esp-2:#221D18;
+    --esp-3:#2A231C;
+    --ivory:#F3ECDF;
+    --ivory-2:#FAF5EB;
+    --gold:#C9A96E;
+    --gold-lt:#E2C791;
+    --gold-deep:#9A7A45;
+    --line-d:rgba(201,169,110,.22);
+    --serif:"Gowun Batang","Nanum Myeongjo","Apple SD Gothic Neo",serif;
+    --sans:"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    --max:760px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--esp);
+    color:var(--ivory);
+    font-family:var(--sans);
+    font-weight:400;
+    font-size:16px;
+    line-height:1.75;
+    letter-spacing:-.01em;
+    word-break:keep-all;
+    overflow-wrap:break-word;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    min-height:100vh;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;text-decoration:none;}
+  button{font:inherit;color:inherit;}
+  ::selection{background:var(--gold);color:var(--esp);}
+
+  .wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 20px;position:relative;z-index:2;}
+
+  /* ---------- header ---------- */
+  .hdr{
+    position:sticky;top:0;z-index:50;
+    background:rgba(27,23,20,.86);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line-d);
+  }
+  .hdr-in{display:flex;align-items:center;justify-content:space-between;gap:14px;height:62px;}
+  .hdr-logo{display:flex;align-items:center;gap:10px;min-width:0;}
+  .hdr-logo img{width:28px;height:auto;flex:none;}
+  .hdr-logo span{font-family:var(--serif);font-weight:700;font-size:13px;letter-spacing:.18em;line-height:1.1;color:var(--ivory);white-space:nowrap;}
+  .hdr-logo small{display:block;font-family:var(--sans);font-weight:400;font-size:9.5px;letter-spacing:.14em;color:var(--gold);margin-top:3px;}
+  .hdr-home{
+    display:inline-flex;align-items:center;gap:6px;flex:none;
+    font-size:12.5px;font-weight:500;letter-spacing:.02em;
+    padding:8px 14px;border-radius:999px;
+    border:1px solid rgba(201,169,110,.5);color:var(--gold-lt);
+    transition:background .25s,color .25s;
+  }
+  .hdr-home:hover{background:var(--gold);color:var(--esp);border-color:var(--gold);}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    padding:56px 0 34px;
+    background:
+      radial-gradient(70% 60% at 88% 0%, rgba(201,169,110,.17) 0%, rgba(201,169,110,0) 70%),
+      radial-gradient(60% 50% at 0% 100%, rgba(94,70,40,.30) 0%, rgba(94,70,40,0) 70%),
+      var(--esp);
+  }
+  .hero-rings{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+  .hero-rings i{position:absolute;border-radius:50%;border:1px solid rgba(201,169,110,.12);}
+  .hero-rings i:nth-child(1){width:420px;height:420px;right:-190px;top:-160px;}
+  .hero-rings i:nth-child(2){width:300px;height:300px;right:-90px;top:-80px;border-color:rgba(201,169,110,.08);}
+  .hero-eyebrow{
+    display:flex;align-items:center;gap:12px;
+    margin:0;font-size:11px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);
+  }
+  .hero-eyebrow::before{content:"";width:28px;height:1px;background:currentColor;opacity:.75;}
+  .hero-title{
+    margin:18px 0 0;font-family:var(--serif);font-weight:700;
+    font-size:clamp(30px,8.4vw,46px);line-height:1.28;letter-spacing:-.005em;color:var(--ivory);
+  }
+  .hero-title em{font-style:normal;color:var(--gold-lt);}
+  .hero-desc{margin:16px 0 0;font-size:15px;line-height:1.85;font-weight:300;color:rgba(243,236,223,.72);max-width:540px;}
+  .hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px 18px;margin-top:26px;}
+  .btn-playall{
+    display:inline-flex;align-items:center;gap:9px;
+    padding:13px 24px;border-radius:999px;border:1px solid var(--gold);
+    background:var(--gold);color:var(--esp);font-weight:500;font-size:14.5px;letter-spacing:.01em;
+    cursor:pointer;box-shadow:0 12px 30px rgba(201,169,110,.22);
+    transition:background .25s,transform .25s,box-shadow .25s;
+  }
+  .btn-playall:hover{background:var(--gold-lt);transform:translateY(-2px);box-shadow:0 16px 36px rgba(201,169,110,.3);}
+  .btn-playall svg{flex:none;}
+  .hero-count{margin:0;font-size:12.5px;letter-spacing:.06em;color:rgba(243,236,223,.55);}
+  .hero-count b{color:var(--gold-lt);font-weight:500;}
+
+  /* ---------- track list ---------- */
+  .list{padding:8px 0 30px;}
+  .list-label{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    margin:0 0 14px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-deep);
+  }
+  .list-label span:last-child{letter-spacing:.04em;text-transform:none;color:rgba(243,236,223,.42);font-size:11.5px;}
+
+  .track{
+    position:relative;
+    background:linear-gradient(160deg, var(--esp-2) 0%, #1E1915 100%);
+    border:1px solid var(--line-d);
+    border-radius:20px;
+    padding:18px 18px 14px;
+    margin:0 0 14px;
+    transition:border-color .3s,box-shadow .3s,background .3s;
+  }
+  .track.playing{
+    border-color:rgba(201,169,110,.7);
+    background:linear-gradient(160deg, #2A231C 0%, #201A15 100%);
+    box-shadow:0 0 0 1px rgba(201,169,110,.18), 0 18px 44px rgba(0,0,0,.38);
+  }
+  .track-top{display:flex;align-items:center;gap:14px;}
+  .play-btn{
+    position:relative;flex:none;width:52px;height:52px;border-radius:50%;
+    border:1px solid var(--gold);background:rgba(201,169,110,.1);color:var(--gold-lt);
+    display:flex;align-items:center;justify-content:center;cursor:pointer;
+    transition:background .25s,color .25s,transform .25s,box-shadow .25s;
+  }
+  .play-btn:hover{background:var(--gold);color:var(--esp);transform:scale(1.04);}
+  .play-btn svg{width:20px;height:20px;display:block;}
+  .play-btn .ico-pause{display:none;}
+  .track.playing:not(.paused) .play-btn{background:var(--gold);color:var(--esp);box-shadow:0 0 0 6px rgba(201,169,110,.13);}
+  .track.playing:not(.paused) .play-btn .ico-play{display:none;}
+  .track.playing:not(.paused) .play-btn .ico-pause{display:block;}
+
+  .track-info{min-width:0;flex:1;}
+  .track-meta{
+    display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;
+    margin:0;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);
+  }
+  .track-meta i{font-style:normal;color:rgba(201,169,110,.5);}
+  .track-title{
+    margin:4px 0 0;font-family:var(--serif);font-weight:700;
+    font-size:19px;line-height:1.4;letter-spacing:-.005em;color:var(--ivory);
+  }
+  .track-quote{margin:2px 0 0;font-size:12.5px;color:rgba(243,236,223,.5);letter-spacing:-.005em;}
+  .badge{
+    display:inline-block;vertical-align:2px;margin-left:6px;
+    font-family:var(--sans);font-weight:500;font-size:10.5px;letter-spacing:.04em;
+    padding:3px 9px;border-radius:999px;color:var(--esp);background:var(--gold-lt);
+  }
+  .badge-line{background:transparent;color:var(--gold-lt);border:1px solid rgba(201,169,110,.55);}
+
+  .eq{display:none;align-items:flex-end;gap:2.5px;height:14px;flex:none;margin-left:2px;}
+  .eq span{width:3px;border-radius:2px;background:var(--gold-lt);animation:eq 1s ease-in-out infinite;}
+  .eq span:nth-child(1){height:5px;animation-delay:-.2s;}
+  .eq span:nth-child(2){height:12px;animation-delay:-.55s;}
+  .eq span:nth-child(3){height:8px;animation-delay:-.35s;}
+  .track.playing:not(.paused) .eq{display:flex;}
+  @keyframes eq{0%,100%{transform:scaleY(.4);}50%{transform:scaleY(1);}}
+  .track.playing:not(.paused) .eq span{transform-origin:bottom;}
+
+  .track-bottom{display:flex;align-items:center;gap:12px;margin-top:14px;}
+  .seek{
+    -webkit-appearance:none;appearance:none;
+    flex:1;height:22px;margin:0;background:transparent;cursor:pointer;touch-action:none;
+  }
+  .seek::-webkit-slider-runnable-track{
+    height:4px;border-radius:4px;
+    background:linear-gradient(to right, var(--gold) 0%, var(--gold) var(--p,0%), rgba(243,236,223,.16) var(--p,0%), rgba(243,236,223,.16) 100%);
+  }
+  .seek::-moz-range-track{height:4px;border-radius:4px;background:rgba(243,236,223,.16);}
+  .seek::-moz-range-progress{height:4px;border-radius:4px;background:var(--gold);}
+  .seek::-webkit-slider-thumb{
+    -webkit-appearance:none;appearance:none;
+    width:14px;height:14px;border-radius:50%;margin-top:-5px;
+    background:var(--gold-lt);border:2px solid var(--esp);
+    box-shadow:0 0 0 1px var(--gold);
+    opacity:0;transition:opacity .2s;
+  }
+  .seek::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--gold-lt);border:2px solid var(--esp);box-shadow:0 0 0 1px var(--gold);opacity:0;}
+  .track:hover .seek::-webkit-slider-thumb,.track.playing .seek::-webkit-slider-thumb{opacity:1;}
+  .track:hover .seek::-moz-range-thumb,.track.playing .seek::-moz-range-thumb{opacity:1;}
+  .seek:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:6px;}
+  .time{flex:none;font-size:12px;letter-spacing:.02em;color:rgba(243,236,223,.5);font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .time b{font-weight:400;color:rgba(243,236,223,.82);}
+  .lyric-btn{
+    flex:none;display:inline-flex;align-items:center;gap:5px;
+    padding:7px 13px;border-radius:999px;border:1px solid rgba(243,236,223,.2);
+    background:transparent;color:rgba(243,236,223,.72);
+    font-size:12px;letter-spacing:.02em;cursor:pointer;white-space:nowrap;
+    transition:border-color .25s,color .25s,background .25s;
+  }
+  .lyric-btn:hover{border-color:var(--gold);color:var(--gold-lt);}
+  .lyric-btn svg{width:11px;height:11px;transition:transform .3s;flex:none;}
+  .track.open .lyric-btn{border-color:rgba(201,169,110,.55);color:var(--gold-lt);background:rgba(201,169,110,.08);}
+  .track.open .lyric-btn svg{transform:rotate(180deg);}
+
+  .lyrics{
+    display:grid;grid-template-rows:0fr;
+    transition:grid-template-rows .35s ease;
+    margin-top:0;
+  }
+  .lyrics-in{overflow:hidden;}
+  .track.open .lyrics{grid-template-rows:1fr;margin-top:14px;}
+  .lyrics-box{
+    border-top:1px solid rgba(201,169,110,.16);
+    padding-top:16px;
+  }
+  .stanza{margin:0 0 14px;}
+  .stanza:last-child{margin-bottom:0;}
+  .stanza-label{
+    display:block;margin:0 0 4px;
+    font-size:10px;font-weight:500;letter-spacing:.2em;color:var(--gold-deep);text-transform:uppercase;
+  }
+  .stanza p{margin:0;font-family:var(--serif);font-size:14.5px;line-height:1.95;color:rgba(243,236,223,.86);letter-spacing:-.005em;}
+  .stanza.chorus p{color:var(--ivory);}
+  .repeat-note{margin:0 0 14px;font-size:12px;letter-spacing:.04em;color:rgba(243,236,223,.4);}
+
+  /* ---------- footer ---------- */
+  .ftr{border-top:1px solid var(--line-d);padding:30px 0 42px;background:var(--esp-2);}
+  .ftr-note{margin:0;font-size:12.5px;line-height:1.8;color:rgba(243,236,223,.55);letter-spacing:.01em;}
+  .ftr-note b{font-weight:500;color:rgba(243,236,223,.78);}
+  .ftr-links{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;margin-top:14px;font-size:12.5px;}
+  .ftr-links a{color:var(--gold-lt);border-bottom:1px solid rgba(201,169,110,.35);padding-bottom:1px;transition:color .2s,border-color .2s;}
+  .ftr-links a:hover{color:var(--ivory);border-color:var(--ivory);}
+  .ftr-links span{color:rgba(243,236,223,.3);}
+  .ftr-credit{margin:16px 0 0;font-size:11.5px;letter-spacing:.04em;color:rgba(243,236,223,.34);}
+
+  @media (max-width:420px){
+    .track{padding:16px 15px 12px;border-radius:18px;}
+    .track-title{font-size:17.5px;}
+    .play-btn{width:46px;height:46px;}
+    .play-btn svg{width:18px;height:18px;}
+    .track-bottom{gap:9px;}
+    .time{font-size:11px;}
+    .lyric-btn{padding:6px 11px;font-size:11.5px;}
+    .stanza p{font-size:14px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    *{animation:none!important;transition:none!important;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="hdr-logo" href="../" aria-label="마크루미 스튜디오 홈으로">
+      <img src="../assets/mark_gold.png" alt="마크루미 스튜디오 로고" />
+      <span>MARKRUMI STUDIO<small>MUSIC</small></span>
+    </a>
+    <a class="hdr-home" href="../">홈으로 <span aria-hidden="true">→</span></a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-rings" aria-hidden="true"><i></i><i></i></div>
+    <div class="wrap">
+      <p class="hero-eyebrow">Markrumi Sound</p>
+      <h1 class="hero-title">아기 재우고,<br />불 꺼진 밤마다 쓴<br /><em>우리 이야기 다섯 곡.</em></h1>
+      <p class="hero-desc">낮에는 육아맘, 밤에는 작가이자 사장님. 조용한 거실에서 적어 둔 가사에 노래를 입혔어요. 편하게 한 곡씩, 마음 가는 대로 들어보세요.</p>
+      <div class="hero-actions">
+        <button class="btn-playall" id="playAll" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          전체 재생
+        </button>
+        <p class="hero-count"><b>5곡</b> · 약 9분 · 가사 포함 · 무료</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="list">
+    <div class="wrap">
+      <p class="list-label"><span>Playlist</span><span>재생 중인 곡은 자동으로 다음 곡으로 이어져요</span></p>
+
+      <!-- 01 -->
+      <article class="track" data-src="audio/original-rock-ballad-mom.mp3" data-title="잘 하고 있는 걸까요" data-duration="2:30">
+        <div class="track-top">
+          <button class="play-btn" type="button" aria-label="잘 하고 있는 걸까요 재생">
+            <svg class="ico-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            <svg class="ico-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+          </button>
+          <div class="track-info">
+            <p class="track-meta"><span>Track 01</span><i>·</i><span>인디 록 발라드</span><i>·</i><span>2분 30초</span></p>
+            <h2 class="track-title">잘 하고 있는 걸까요 <span class="badge">대표 트랙</span></h2>
+          </div>
+          <div class="eq" aria-hidden="true"><span></span><span></span><span></span></div>
+        </div>
+        <div class="track-bottom">
+          <input class="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="잘 하고 있는 걸까요 재생 위치" />
+          <span class="time"><b class="cur">0:00</b> / <span class="dur">2:30</span></span>
+          <button class="lyric-btn" type="button" aria-expanded="false">가사 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        </div>
+        <div class="lyrics">
+          <div class="lyrics-in"><div class="lyrics-box">
+            <div class="stanza"><span class="stanza-label">1절</span><p>잠든 아기 이불을 다시 덮어 주고<br />조용한 거실 불빛 아래 서 있어요<br />낮에는 웃는 얼굴로 하루를 넘겼는데<br />밤이 오면 조용히 한숨만 길어져요</p></div>
+            <div class="stanza"><span class="stanza-label">2절</span><p>내 이름 대신 엄마라 불리는 하루가<br />고마우면서도 가끔은 조금 낯설어요<br />작은 지갑을 열어 다시 내일을 계산해도<br />마음 한구석은 쉽게 놓이질 않네요</p></div>
+            <div class="stanza chorus"><span class="stanza-label">후렴</span><p>잘 하고 있는 걸까요?<br />바라던 엄마가 된 걸까요?<br />흔들리지 않을 줄 알았던 나는<br />여전히 작은 말에도 마음이 흔들려요<br />잘 살아가고 있는 걸까요?<br />불 꺼진 새벽에도 다시 일어나는 나를<br />오늘 하루 버텨 낸 이 작은 나를<br />멋지다고 불러 줄 수 있을까요?</p></div>
+            <div class="stanza"><span class="stanza-label">3절</span><p>남들보다 조금 느린 걸음이겠지만<br />멈추지만 않으면 괜찮을 거라고<br />아무것도 없는 빈손에서 시작했어도<br />내일 아침 웃는 얼굴을 지키고 싶어요</p></div>
+            <p class="repeat-note">— 후렴 반복 —</p>
+            <div class="stanza"><span class="stanza-label">아웃트로</span><p>말없이 흘려보낸 많은 밤이<br />언젠가 내 이름의 빛이 될 테니까<br />오늘도 괜찮아요, 나야</p></div>
+          </div></div>
+        </div>
+      </article>
+
+      <!-- 02 -->
+      <article class="track" data-src="audio/my-name-in-the-night-2026-12-24.mp3" data-title="불 꺼진 밤, 내 이름" data-duration="2:30">
+        <div class="track-top">
+          <button class="play-btn" type="button" aria-label="불 꺼진 밤, 내 이름 재생">
+            <svg class="ico-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            <svg class="ico-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+          </button>
+          <div class="track-info">
+            <p class="track-meta"><span>Track 02</span><i>·</i><span>팝 발라드 · 응원가</span><i>·</i><span>2분 30초</span></p>
+            <h2 class="track-title">불 꺼진 밤, 내 이름 <span class="badge badge-line">공식 시그니처</span></h2>
+          </div>
+          <div class="eq" aria-hidden="true"><span></span><span></span><span></span></div>
+        </div>
+        <div class="track-bottom">
+          <input class="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="불 꺼진 밤, 내 이름 재생 위치" />
+          <span class="time"><b class="cur">0:00</b> / <span class="dur">2:30</span></span>
+          <button class="lyric-btn" type="button" aria-expanded="false">가사 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        </div>
+        <div class="lyrics">
+          <div class="lyrics-in"><div class="lyrics-box">
+            <div class="stanza"><span class="stanza-label">1절</span><p>하루 종일 아기 이름 부르다<br />시계 보니 또 밤 열 시가 넘었네<br />조용히 숨소리만 남는 이 방에<br />내 이름은 어디쯤 있나 생각했어</p></div>
+            <div class="stanza"><span class="stanza-label">프리코러스</span><p>가진 건 없어도 멈추긴 싫어서<br />작은 화면 하나 조용히 켜 놓고<br />오늘도 한 줄, 내일도 한 줄<br />나만의 길을 다시 그려 봐</p></div>
+            <div class="stanza chorus"><span class="stanza-label">후렴</span><p>아무것도 없는 0원에서 시작해도<br />쓰러졌다가 또 일어나면 되니까<br />서툰 손으로 만든 오늘의 조각들이<br />내일은 반짝이는 이름이 될 거야<br />불 꺼진 밤, 나는 다시 꿈을 꿔</p></div>
+            <div class="stanza"><span class="stanza-label">2절</span><p>안 된다는 말에 흔들렸던 날도<br />다 지우고 싶었던 새벽도 있었지<br />그래도 내일 아침 웃는 얼굴 앞에서<br />포기하지 않은 나를 보여 주고 싶어</p></div>
+            <p class="repeat-note">— 후렴 반복 —</p>
+            <div class="stanza"><span class="stanza-label">아웃트로</span><p>천천히 가도 괜찮아<br />분명 내 자리가 있으니까<br />오늘도 수고했어, 나야<br />불 꺼진 밤, 내 이름</p></div>
+          </div></div>
+        </div>
+      </article>
+
+      <!-- 03 -->
+      <article class="track" data-src="audio/viral-1-hiphop-zero-won.mp3" data-title="0원? 그게 뭐 어때서!" data-duration="1:15">
+        <div class="track-top">
+          <button class="play-btn" type="button" aria-label="0원? 그게 뭐 어때서! 재생">
+            <svg class="ico-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            <svg class="ico-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+          </button>
+          <div class="track-info">
+            <p class="track-meta"><span>Track 03</span><i>·</i><span>힙합 · 팝</span><i>·</i><span>1분 15초</span></p>
+            <h2 class="track-title">0원? 그게 뭐 어때서!</h2>
+          </div>
+          <div class="eq" aria-hidden="true"><span></span><span></span><span></span></div>
+        </div>
+        <div class="track-bottom">
+          <input class="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="0원? 그게 뭐 어때서! 재생 위치" />
+          <span class="time"><b class="cur">0:00</b> / <span class="dur">1:15</span></span>
+          <button class="lyric-btn" type="button" aria-expanded="false">가사 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        </div>
+        <div class="lyrics">
+          <div class="lyrics-in"><div class="lyrics-box">
+            <div class="stanza"><span class="stanza-label">인트로</span><p>0원? 그게 뭐 어때서!<br />Let us go!</p></div>
+            <div class="stanza"><span class="stanza-label">1절</span><p>낮에는 기저귀, 밤에는 노트북 켜<br />남들이 잠들 때 나는 판을 뒤집어<br />돈 없다는 말? 핑계는 집어치워<br />내 아이디어 하나로 세상을 두드려</p></div>
+            <div class="stanza chorus"><span class="stanza-label">후렴</span><p>0원? 그게 뭐 어때서! (Hey!)<br />내 손끝에서 다 시작돼<br />마크루미 이름 걸고 달려가<br />흔들리지 않아, 이게 내 방식이야<br />0원? 그게 뭐 어때서!<br />기다려, 곧 내 시대가 와</p></div>
+            <p class="repeat-note">— 후렴 반복 —</p>
+          </div></div>
+        </div>
+      </article>
+
+      <!-- 04 -->
+      <article class="track" data-src="audio/viral-2-synthpop-stage.mp3" data-title="다음 무대는 내 차례" data-duration="1:13">
+        <div class="track-top">
+          <button class="play-btn" type="button" aria-label="다음 무대는 내 차례 재생">
+            <svg class="ico-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            <svg class="ico-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+          </button>
+          <div class="track-info">
+            <p class="track-meta"><span>Track 04</span><i>·</i><span>신스팝 · EDM</span><i>·</i><span>1분 13초</span></p>
+            <h2 class="track-title">다음 무대는 내 차례</h2>
+            <p class="track-quote">“불 꺼진 밤? 이제 내 무대야!”</p>
+          </div>
+          <div class="eq" aria-hidden="true"><span></span><span></span><span></span></div>
+        </div>
+        <div class="track-bottom">
+          <input class="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="다음 무대는 내 차례 재생 위치" />
+          <span class="time"><b class="cur">0:00</b> / <span class="dur">1:13</span></span>
+          <button class="lyric-btn" type="button" aria-expanded="false">가사 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        </div>
+        <div class="lyrics">
+          <div class="lyrics-in"><div class="lyrics-box">
+            <div class="stanza"><span class="stanza-label">1절</span><p>시계는 밤 열 시, 다들 불 끄고 자는 시간<br />내 머릿속엔 지금 네온사인이 켜져<br />조용했던 방 안, 비트가 울리기 시작해<br />숨겨뒀던 내 꿈을 이제 크게 틀어 봐</p></div>
+            <div class="stanza"><span class="stanza-label">프리코러스</span><p>준비됐어? 카운트다운 시작해<br />3, 2, 1 —</p></div>
+            <div class="stanza chorus"><span class="stanza-label">후렴</span><p>불 꺼진 밤? 이제 내 무대야!<br />한 번도 없던 길을 내가 만들어<br />멈추지 않아, 더 높이 올라가<br />세상이 내 이름을 부르게 될 거야<br />불 꺼진 밤? 이제 내 무대야!</p></div>
+            <p class="repeat-note">— 후렴 반복 —</p>
+          </div></div>
+        </div>
+      </article>
+
+      <!-- 05 -->
+      <article class="track" data-src="audio/viral-3-citypop-groove-v2.mp3" data-title="갓생 육아맘의 미드나잇 그루브 (v2)" data-duration="1:15">
+        <div class="track-top">
+          <button class="play-btn" type="button" aria-label="갓생 육아맘의 미드나잇 그루브 재생">
+            <svg class="ico-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            <svg class="ico-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+          </button>
+          <div class="track-info">
+            <p class="track-meta"><span>Track 05</span><i>·</i><span>시티팝 · 누디스코</span><i>·</i><span>v2</span><i>·</i><span>1분 15초</span></p>
+            <h2 class="track-title">갓생 육아맘의 미드나잇 그루브</h2>
+          </div>
+          <div class="eq" aria-hidden="true"><span></span><span></span><span></span></div>
+        </div>
+        <div class="track-bottom">
+          <input class="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="갓생 육아맘의 미드나잇 그루브 재생 위치" />
+          <span class="time"><b class="cur">0:00</b> / <span class="dur">1:15</span></span>
+          <button class="lyric-btn" type="button" aria-expanded="false">가사 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        </div>
+        <div class="lyrics">
+          <div class="lyrics-in"><div class="lyrics-box">
+            <div class="stanza"><span class="stanza-label">1절</span><p>아기 잠든 거실, 작은 조명 하나 켜고<br />아이스 커피 대신 뜨거운 열정 한 잔<br />낮에는 서준이 엄마, 밤에는 CEO<br />이 반전 매력, 꽤 멋지지 않나요?</p></div>
+            <div class="stanza chorus"><span class="stanza-label">후렴</span><p>갓생 육아맘의 미드나잇 그루브<br />오늘도 내일은 더 멋져질 거야<br />천천히, 하지만 멈추진 않아<br />불 꺼진 밤이 나만의 골든아워<br />미드나잇 그루브, 지금 시작해</p></div>
+            <p class="repeat-note">— 후렴 반복 —</p>
+          </div></div>
+        </div>
+      </article>
+
+      <p class="list-label" style="margin-top:22px;"><span>End of playlist</span><span>마음에 드는 곡이 있으면 편하게 공유해 주세요 🌙</span></p>
+    </div>
+  </section>
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <p class="ftr-note"><b>AI 보컬 · 작사 직접 작성</b> — 모든 곡의 노래는 AI 음성으로 만들었고, 가사는 마크루미 스튜디오(노유진)가 직접 썼어요. 편안하게 감상해 주세요.</p>
+    <div class="ftr-links">
+      <a href="../">마크루미 스튜디오 홈으로</a>
+      <span>·</span>
+      <a href="../books/">전자책</a>
+      <span>·</span>
+      <a href="../links/">링크 모음</a>
+    </div>
+    <p class="ftr-credit">© 2026 MARKRUMI STUDIO · 드림블리</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var tracks = Array.prototype.slice.call(document.querySelectorAll('.track'));
+  var audio = new Audio();
+  audio.preload = 'metadata';
+  var current = null;
+
+  function fmt(sec){
+    if(!isFinite(sec) || sec < 0) sec = 0;
+    var m = Math.floor(sec / 60), s = Math.floor(sec % 60);
+    return m + ':' + (s < 10 ? '0' : '') + s;
+  }
+
+  function setPlayingUI(){
+    tracks.forEach(function(t){
+      var on = (t === current);
+      t.classList.toggle('playing', on);
+      if(!on && t.classList.contains('paused')) t.classList.remove('paused');
+    });
+  }
+
+  function loadTrack(t, autoplay){
+    if(current && current !== t){
+      current.classList.remove('playing','paused');
+      var prevSeek = current.querySelector('.seek');
+      prevSeek.value = 0; prevSeek.style.setProperty('--p','0%');
+      current.querySelector('.cur').textContent = '0:00';
+    }
+    current = t;
+    audio.src = t.dataset.src;
+    audio.load();
+    setPlayingUI();
+    if('mediaSession' in navigator && typeof MediaMetadata !== 'undefined'){
+      try{
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: t.dataset.title,
+          artist: '마크루미 스튜디오',
+          album: '마크루미 스튜디오 노래 모음'
+        });
+      }catch(e){}
+    }
+    if(autoplay !== false){
+      var p = audio.play();
+      if(p && p.catch) p.catch(function(){ t.classList.add('paused'); });
+    }
+  }
+
+  function toggleTrack(t){
+    if(current === t){
+      if(audio.paused){ var p = audio.play(); if(p && p.catch) p.catch(function(){}); }
+      else audio.pause();
+    }else{
+      loadTrack(t, true);
+    }
+  }
+
+  tracks.forEach(function(t){
+    var btn = t.querySelector('.play-btn');
+    var seek = t.querySelector('.seek');
+    var cur = t.querySelector('.cur');
+    var dur = t.querySelector('.dur');
+    var lyr = t.querySelector('.lyric-btn');
+
+    btn.addEventListener('click', function(){ toggleTrack(t); });
+
+    seek.addEventListener('input', function(){
+      if(t !== current) return;
+      if(isFinite(audio.duration) && audio.duration > 0){
+        audio.currentTime = (seek.value / 1000) * audio.duration;
+      }
+      seek.style.setProperty('--p', (seek.value / 10) + '%');
+      if(isFinite(audio.duration)) cur.textContent = fmt((seek.value / 1000) * audio.duration);
+    });
+
+    lyr.addEventListener('click', function(){
+      var open = t.classList.toggle('open');
+      lyr.setAttribute('aria-expanded', open ? 'true' : 'false');
+      lyr.firstChild.textContent = open ? '가사 접기 ' : '가사 보기 ';
+    });
+
+    t.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' && e.target === t){ toggleTrack(t); }
+    });
+  });
+
+  audio.addEventListener('play', function(){
+    if(current){ current.classList.add('playing'); current.classList.remove('paused'); }
+  });
+  audio.addEventListener('pause', function(){
+    if(current){ current.classList.add('paused'); }
+  });
+  audio.addEventListener('loadedmetadata', function(){
+    if(current){
+      var d = audio.duration;
+      if(isFinite(d) && d > 0){
+        current.querySelector('.dur').textContent = fmt(d);
+        current.dataset.duration = fmt(d);
+      }
+    }
+  });
+  audio.addEventListener('timeupdate', function(){
+    if(!current) return;
+    var d = audio.duration;
+    if(!isFinite(d) || d <= 0) return;
+    var ratio = audio.currentTime / d;
+    var seek = current.querySelector('.seek');
+    seek.value = Math.round(ratio * 1000);
+    seek.style.setProperty('--p', (ratio * 100) + '%');
+    current.querySelector('.cur').textContent = fmt(audio.currentTime);
+  });
+  audio.addEventListener('ended', function(){
+    if(!current) return;
+    var idx = tracks.indexOf(current);
+    var next = tracks[idx + 1];
+    if(next){
+      loadTrack(next, true);
+    }else{
+      current.classList.remove('playing','paused');
+      var seek = current.querySelector('.seek');
+      seek.value = 0; seek.style.setProperty('--p','0%');
+      current.querySelector('.cur').textContent = '0:00';
+      var pl = current;
+      current = null;
+      setPlayingUI();
+      if(pl) pl.classList.remove('playing');
+    }
+  });
+  audio.addEventListener('error', function(){
+    if(current){ current.classList.remove('playing'); current.classList.add('paused'); }
+  });
+
+  var playAll = document.getElementById('playAll');
+  if(playAll){
+    playAll.addEventListener('click', function(){
+      loadTrack(tracks[0], true);
+      var top = tracks[0].getBoundingClientRect().top + window.pageYOffset - 78;
+      window.scrollTo({ top: top, behavior: 'smooth' });
+    });
+  }
+
+  if('mediaSession' in navigator){
+    try{
+      navigator.mediaSession.setActionHandler('play', function(){ audio.play(); });
+      navigator.mediaSession.setActionHandler('pause', function(){ audio.pause(); });
+      navigator.mediaSession.setActionHandler('nexttrack', function(){
+        var i = tracks.indexOf(current); if(i > -1 && tracks[i+1]) loadTrack(tracks[i+1], true);
+      });
+      navigator.mediaSession.setActionHandler('previoustrack', function(){
+        var i = tracks.indexOf(current); if(i > 0) loadTrack(tracks[i-1], true);
+      });
+    }catch(e){}
+  }
+})();
+</script>
+</body>
+</html>
