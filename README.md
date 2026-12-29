@@ -2,7 +2,7 @@
 
 - `index.html` — 마크루미 스튜디오 공식 홈페이지 (히어로 · 28초 쇼릴 · 주요 서비스 4종 · 단가표 · 진행 절차 · 문의)
 - `assets/` — 홈페이지 자산 (로고 `mark_gold.png`, 쇼릴 `markrumi-showreel.mp4` + 포스터, 기업 소개서 `markrumi-company-profile-2026.pdf`, OG 이미지, 아이콘)
-- `assets/portfolio/` — 업종별 15초 샘플 릴스 4편 + 로고 디자인 실제 납품작 미리보기 2장 (`logo-music-academy-basic-3colors.jpg`, `logo-music-academy-profile-banner-3colors.jpg`)
+- `assets/portfolio/` — 업종별 15초 샘플 릴스 4편 + 로고 디자인 실제 납품작 미리보기 2장 (`logo-music-academy-basic-3colors.jpg` 심볼 3색, `logo-music-academy-profile-banner-3colors.jpg` 원형·정사각 프로필 3색 — 실명 제외)
 - `shortform-sample.mp4` · `shortform-sample-poster.jpg` — 숏폼 대행 소개 데모 샘플(16초, 720×1280)
 - `books/` — 전자책 스토어 (기존 보존)
 - `free/` — 무료 맛보기 PDF (기존 보존)
